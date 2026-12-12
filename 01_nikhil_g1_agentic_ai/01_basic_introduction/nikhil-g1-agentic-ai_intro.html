@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Basic Introduction | Nikhil Patel</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            padding: 40px 20px;
+            color: #263238;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Header */
+
+        .header {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #dbeafe;
+        }
+
+        /* Main Content */
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            background: #f8fafc;
+            padding: 22px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            border-left: 5px solid #2563eb;
+            transition: 0.3s;
+        }
+        .section a {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .section a:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
+        .section:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .section h2 {
+            color: #1d4ed8;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .section p {
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .section ul {
+            padding-left: 22px;
+            line-height: 2;
+        }
+
+        .section li {
+            padding-left: 5px;
+        }
+
+        /* Thank You Section */
+
+        .thank-you {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border-left-color: #f59e0b;
+        }
+
+        .thank-you h2 {
+            color: #92400e;
+        }
+        
+        .footer {
+            background: #172554;
+            color: #dbeafe;
+            text-align: center;
+            padding: 18px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .content {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>Basic Introduction</h1>
+            <p>Welcome to My Profile</p>
+        </header>
+
+        <main class="content">
+
+            <!-- Personal Introduction -->
+            <section class="section">
+                <h2>01. Personal Introduction</h2>
+
+                <p>
+                    My Name is Nikhil Patel.
+                    I am from Satna Madhya Pradesh, India.
+                </p>
+            </section>
+
+            <!-- Education -->
+            <section class="section">
+                <h2>02. Education</h2>
+
+                <ul>
+                    <li>
+                        I am pursuing my B.Tech in Computer Science
+                        and Engineering at the AKS University, Satna.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Current Learning -->
+            <section class="section">
+                <h2>03. Current Learning</h2>
+
+                <ul>
+                    <li>
+                        Currently pursuing FullStack Data Science
+                        with Gen AI and Agentic AI at NareshiT
+                        in Hyderabad.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Internship -->
+            <section class="section">
+                <h2>04. Internship Experience</h2>
+
+                <ul>
+                    <li>
+                        I am also doing my internship at SureTrust
+                        as a Artificial Intelligence & Machine
+                        Learning Engineer.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Acknowledgement -->
+            <section class="section thank-you">
+                <h2>05. Special Thanks & Acknowledgement</h2>
+
+                <p>
+                    Special thanks to suretrust for giving me
+                    this opportunity to learn and grow in the
+                    field of AI and ML & also thanks to my
+                    mentor Akshara mam for guiding me in this journey.
+                </p>
+
+                <p>
+                    She is a great mentor and has been very
+                    supportive throughout my learning process.
+                </p>
+            </section>
+            <!-- Social Profiles -->
+            <section class="section">
+                <h2>06. Connect With Me</h2>
+
+                <ul>
+                    <li>
+                        GitHub:
+                        <a href="https://github.com/nikhil-patel-ai"
+                        target="_blank">
+                        Visit My GitHub Profile
+                        </a>
+                    </li>
+
+                    <li>
+                        LinkedIn:
+                        <a href="https://www.linkedin.com/in/nikhil-patel-ai/"
+                        target="_blank">
+                        Connect With Me on LinkedIn
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            Thank You for Taking the Time to Know About Me!
+        </footer>
+
+    </div>
+
+</body>
+</html>
