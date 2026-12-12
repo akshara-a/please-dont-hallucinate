@@ -95,7 +95,7 @@ A branch allows you to work on changes independently without changing the main b
 
 ## Step 5: Create your personal submission folder
 
-Navigate to the existing [Task 1 - Git Foundations](https://github.com/akshara-a/please-dont-hallucinate/tree/main/Task%201%20-%20Git%20Foundations) folder inside the cloned repository.
+Navigate to the existing [Task 1 - Git Foundations](https://github.com/akshara-a/please-dont-hallucinate/tree/main/Mentee%20Contribution/Task%201%20-%20Git%20Foundations) folder inside the cloned repository.
 
 Create a folder using the following naming convention:
 
@@ -106,7 +106,7 @@ Your Full Name - G1 Agentic AI
 For example, if your name is Ananya Sharma:
 
 ```bash
-cd "Task 1 - Git Foundations"
+cd "Mentee Contribution\Task 1 - Git Foundations"
 mkdir "Ananya Sharma - G1 Agentic AI"
 cd "Ananya Sharma - G1 Agentic AI"
 ```
@@ -270,7 +270,7 @@ flowchart TD
 - [ ] Forked the original repository to my own GitHub account.
 - [ ] Cloned my own fork to my local machine.
 - [ ] Created a separate assignment branch.
-- [ ] Created my folder inside `Task 1 - Git Foundations` using `Your Full Name - G1 Agentic AI`.
+- [ ] Created my folder inside `Mentee Contribution/Task 1 - Git Foundations` using `Your Full Name - G1 Agentic AI`.
 - [ ] Created `demo.html` with a Hello message and my name.
 - [ ] Opened the HTML file in a browser and verified the output.
 - [ ] Staged and committed my changes with a meaningful message.
