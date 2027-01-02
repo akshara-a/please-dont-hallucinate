@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiQuest — Gamified Natural Language Processing Arcade</title>
+  <meta name="description" content="Teach and master Natural Language Processing through 6 interactive mini-games, SVG visualizers, rich study notes, and a live NLP sandbox lab — 100% HTML, CSS & JS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Floating Shapes (subtle, clean depth) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" data-view="home" aria-label="LexiQuest Home">
+        <span class="brand-mark" aria-hidden="true">LQ</span>
+        <span class="brand-text">
+          <strong>LexiQuest</strong>
+          <small>NLP Arcade</small>
+        </span>
+      </button>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="home">Home</button>
+        <button class="nav-tab" data-view="quests">Quest Map</button>
+        <button class="nav-tab" data-view="lab">NLP Lab</button>
+        <button class="nav-tab" data-view="docs">Docs &amp; Graphs</button>
+        <button class="nav-tab" data-view="badges">Badges</button>
+      </nav>
+
+      <div class="topbar-stats">
+        <button class="icon-btn" id="btn-sound" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">🔊</button>
+        <button class="teacher-btn" id="btn-teacher" title="Unlock all worlds & reveal instructor notes" aria-pressed="false">
+          <span class="teacher-dot"></span>
+          <span>Teacher</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Teacher Mode Banner -->
+    <div id="teacher-banner" class="teacher-banner hidden" role="status">
+      <div class="teacher-banner-inner">
+        <span><strong>Teacher Mode ON</strong> — All 6 worlds unlocked, classroom notes &amp; answer explanations pinned.</span>
+        <div class="teacher-actions">
+          <button class="btn-mini" id="btn-projector" title="Toggle larger text for classroom projection">Projector Size</button>
+          <button class="btn-mini" id="btn-open-guide">Open Teacher Guide</button>
+          <button class="btn-mini btn-mini-danger" id="btn-reset-progress">Reset Progress</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- ==================== VIEW: HOME / FRONT PAGE ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            G1 Agentic AI · Gamified NLP Academy
+          </div>
+          <h1>Teach &amp; master <span class="highlight-mark">NLP</span> by playing.</h1>
+          <p class="hero-lead">
+            Turn raw text into tokens, grammar, vectors, sentiment, and self-attention across
+            <strong>6 interactive mini-games</strong>, <strong>live SVG graphs</strong>,
+            built-in <strong>study notes everywhere</strong>, and modular guides inside
+            <code>Learning Documents/Natural Language Processing/</code>.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg btn-glow" id="btn-start-quest">
+              <span>Start the Quest</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="btn-random-home">
+              <span>🎲 Random Game</span>
+            </button>
+            <button class="btn btn-secondary" data-view="lab">
+              <span>Live NLP Lab</span>
+            </button>
+            <button class="btn btn-ghost" data-view="docs">
+              <span>Docs &amp; Graphs</span>
+            </button>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <strong>19</strong>
+              <span>Concept Games</span>
+            </div>
+            <div class="metric-box">
+              <strong id="home-explored">0 / 6</strong>
+              <span>Worlds Explored</span>
+            </div>
+            <div class="metric-box">
+              <strong>32</strong>
+              <span>Playable Rounds</span>
+            </div>
+            <div class="metric-box">
+              <strong id="home-badges">0 / 12</strong>
+              <span>Badges</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Front Page Live Interactive Pipeline Widget -->
+        <aside class="hero-demo-card" aria-label="Live NLP Pipeline Demo">
+          <div class="demo-header">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="demo-title">live-nlp-pipeline.js</span>
+            <span class="live-badge">LIVE</span>
+          </div>
+
+          <label class="demo-label" for="hero-input">Type any sentence to watch NLP work:</label>
+          <input
+            type="text"
+            id="hero-input"
+            class="demo-input"
+            value="Oh great, this fast model is not bad at all!"
+            maxlength="140"
+            autocomplete="off"
+          />
+
+          <div class="demo-presets" aria-label="Sample sentences">
+            <button class="chip-btn" data-preset="Oh great, this fast model is not bad at all!">Negation trap</button>
+            <button class="chip-btn" data-preset="Ada Lovelace trained brilliant models in London!">Entities</button>
+            <button class="chip-btn" data-preset="The angry cat quickly chased the tiny mouse.">POS tags</button>
+          </div>
+
+          <div class="pipeline-stage">
+            <div class="stage-head">
+              <span class="stage-num">01</span>
+              <span>Tokens</span>
+              <span class="stage-meta" id="hero-token-count">0 tokens</span>
+            </div>
+            <div class="chip-row" id="hero-tokens"></div>
+          </div>
+
+          <div class="pipeline-stage">
+            <div class="stage-head">
+              <span class="stage-num">02</span>
+              <span>Stopwords Filtered</span>
+              <span class="stage-meta" id="hero-reduction">0% smaller</span>
+            </div>
+            <div class="chip-row" id="hero-clean"></div>
+          </div>
+
+          <div class="pipeline-stage">
+            <div class="stage-head">
+              <span class="stage-num">03</span>
+              <span>Quick Vibe Score</span>
+              <span class="stage-meta" id="hero-vibe-label">Neutral</span>
+            </div>
+            <div class="vibe-bar-track">
+              <div class="vibe-bar-center"></div>
+              <div class="vibe-bar-fill" id="hero-vibe-fill"></div>
+            </div>
+            <p class="vibe-note" id="hero-vibe-note"></p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Exploration Progress Banner (no scores!) -->
+      <div class="progress-strip card">
+        <div class="mastery-ring-wrap" aria-label="Course exploration progress ring">
+          <svg viewBox="0 0 84 84" class="mastery-ring">
+            <circle cx="42" cy="42" r="35" fill="none" stroke="#e8e0d0" stroke-width="9" />
+            <circle id="mastery-ring-arc" cx="42" cy="42" r="35" fill="none" stroke="#2563eb" stroke-width="9" stroke-linecap="round"
+              stroke-dasharray="220" stroke-dashoffset="220" transform="rotate(-90 42 42)" />
+          </svg>
+          <span class="ring-label" id="ring-pct">0%</span>
+        </div>
+        <div class="progress-strip-body">
+          <div class="progress-strip-head">
+            <div>
+              <span class="mini-label">YOUR LEARNING JOURNEY</span>
+              <h2 id="journey-title">Explore NLP at Your Own Pace</h2>
+            </div>
+            <div class="progress-strip-right">
+              <span id="journey-progress-text">0 / 6 Worlds Explored</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="overall-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 6-Stage NLP Architecture Map -->
+      <div class="arch-card card">
+        <div class="section-head" style="margin-bottom: 14px;">
+          <div>
+            <span class="mini-label">INTERACTIVE ARCHITECTURE MAP</span>
+            <h2>How Raw Text Becomes Grounded Intelligence</h2>
+          </div>
+          <span class="mini-pill">Click any stage to inspect notes</span>
+        </div>
+        <div class="arch-flow" id="arch-flow"></div>
+        <div class="note-box note-blue" id="arch-note" style="margin-top: 14px;"></div>
+      </div>
+
+      <!-- 6 Worlds Preview Grid -->
+      <div class="section-head">
+        <div>
+          <span class="mini-label">CURRICULUM &amp; ARCADE</span>
+          <h2>Choose Your NLP World</h2>
+        </div>
+        <button class="btn btn-secondary" data-view="quests">Full Quest Map →</button>
+      </div>
+      <div class="world-grid" id="home-world-grid"></div>
+
+      <!-- Front Page Visual Cheat-Sheet Graphs -->
+      <div class="section-head">
+        <div>
+          <span class="mini-label">VISUAL INTUITION</span>
+          <h2>Core NLP Graphs at a Glance</h2>
+        </div>
+        <button class="btn btn-secondary" data-view="docs">See All Graphs →</button>
+      </div>
+      <div class="dual-graph-grid" id="home-graph-grid"></div>
+
+      <!-- Crisp Study Notes Board -->
+      <div class="notes-board">
+        <article class="sticky-note sticky-yellow">
+          <span class="note-kicker">💡 CORE IDEA</span>
+          <h4>Text → Numbers → Meaning</h4>
+          <p>Models never "read" English. Every NLP system converts characters into integers, vectors, or contextual matrices before doing math.</p>
+        </article>
+        <article class="sticky-note sticky-blue">
+          <span class="note-kicker">🔄 EVOLUTION</span>
+          <h4>Rules → Stats → Attention</h4>
+          <p>Classic NLP counted words (BoW, TF-IDF). Word2Vec learned geometry. Transformers added dynamic self-attention across whole contexts.</p>
+        </article>
+        <article class="sticky-note sticky-rose">
+          <span class="note-kicker">⚠️ TOP PITFALL</span>
+          <h4>Don't Blindly Clean Everything</h4>
+          <p>Deleting <code>"not"</code> breaks sentiment. Lowercasing <code>"Apple"</code> loses entity clues. Always match preprocessing to your end task!</p>
+        </article>
+        <article class="sticky-note sticky-green">
+          <span class="note-kicker">🛡️ GOLDEN RULE</span>
+          <h4>Please Don't Hallucinate</h4>
+          <p>Fluent next-token probabilities ≠ verified truth. Pair low temperature with retrieval (RAG), citations, and human review.</p>
+        </article>
+      </div>
+
+      <!-- Classroom & GitHub Pages Banner -->
+      <div class="deploy-banner card">
+        <div>
+          <span class="mini-label">READY FOR CLASSROOMS &amp; GITHUB PAGES</span>
+          <h3>Deploy in 30 seconds or project live</h3>
+          <p>
+            No build step, no bundler, no backend. All NLP guides live cleanly inside
+            <code>Learning Documents/Natural Language Processing/</code>. Push and enable
+            <strong>Settings → Pages → main / root</strong>.
+          </p>
+        </div>
+        <div class="deploy-actions">
+          <button class="btn btn-primary" id="btn-home-teacher-guide">Teacher Guide</button>
+          <a class="btn btn-secondary" href="Learning%20Documents/Natural%20Language%20Processing/README.md" target="_blank" rel="noopener">Open NLP Docs ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: QUEST MAP ==================== -->
+    <section id="view-quests" class="view">
+      <div class="page-header">
+        <div>
+          <span class="mini-label">QUEST MAP</span>
+          <h1>6 Worlds From Raw Text to Transformers</h1>
+          <p class="page-sub">Complete worlds in order to unlock the next challenge — or turn on <strong>Teacher Mode</strong> to jump anywhere during class.</p>
+        </div>
+        <div class="quest-summary-card card">
+          <strong id="quest-explored-total">0 / 6</strong>
+          <span id="quest-completed-total">Worlds explored</span>
+        </div>
+      </div>
+
+      <div class="note-box note-yellow" style="margin-bottom: 20px;">
+        <strong>📝 Classroom Tip:</strong> Click <strong>Doc</strong> on any world card to open its visual graph guide, or click <strong>Play World</strong> to learn hands-on at your own pace — no timers, no pressure, no scores!
+      </div>
+
+      <div class="world-grid" id="quest-world-grid"></div>
+
+      <!-- Concept Arcade: Play EVERY single concept as its own mini-game! -->
+      <div class="concept-arcade-header">
+        <div>
+          <span class="mini-label">CONCEPT ARCADE · 19 INDIVIDUAL MINI-GAMES</span>
+          <h2>Play Any Concept Directly</h2>
+          <p class="page-sub">Every single NLP concept has its own hands-on game — perfect for focused practice or quick classroom warm-ups.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-random-quest">🎲 Spin Random Game</button>
+      </div>
+      <div class="concept-filter-bar" id="concept-filter-bar">
+        <button class="chip-btn filter-pill active" data-wf="all">All (19)</button>
+        <button class="chip-btn filter-pill" data-wf="w1">W1 · Preprocessing</button>
+        <button class="chip-btn filter-pill" data-wf="w2">W2 · POS &amp; Syntax</button>
+        <button class="chip-btn filter-pill" data-wf="w3">W3 · BoW &amp; TF-IDF</button>
+        <button class="chip-btn filter-pill" data-wf="w4">W4 · Embeddings</button>
+        <button class="chip-btn filter-pill" data-wf="w5">W5 · NER &amp; Vibe</button>
+        <button class="chip-btn filter-pill" data-wf="w6">W6 · Attention &amp; LLMs</button>
+      </div>
+      <div class="concept-grid" id="concept-arcade-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW: ACTIVE GAME ARENA ==================== -->
+    <section id="view-game" class="view">
+      <div class="game-topbar">
+        <button class="btn btn-secondary btn-sm" id="btn-exit-game">← Quest Map</button>
+        <div class="game-title-wrap">
+          <span class="world-badge" id="game-world-badge">WORLD 1</span>
+          <h2 id="game-world-title">Token Slicer</h2>
+        </div>
+        <div class="game-hud">
+          <span class="hud-chip" id="game-round-chip">Round 1 / 6</span>
+        </div>
+      </div>
+
+      <div class="round-progress-track">
+        <div class="round-progress-fill" id="game-round-fill" style="width: 0%"></div>
+      </div>
+
+      <div id="game-stage" class="game-stage card"></div>
+    </section>
+
+    <!-- ==================== VIEW: LIVE NLP LAB ==================== -->
+    <section id="view-lab" class="view">
+      <div class="page-header">
+        <div>
+          <span class="mini-label">INTERACTIVE PLAYGROUND &amp; CHARTS</span>
+          <h1>Live NLP Lab</h1>
+          <p class="page-sub">Paste any sentence to inspect tokenization strategies, length histograms, stopword filtering, sentiment waterfall curves, N-grams, and cosine similarity gauges in real time.</p>
+        </div>
+      </div>
+
+      <div class="lab-input-card card">
+        <label class="demo-label" for="lab-textarea">Enter custom text to analyze:</label>
+        <textarea id="lab-textarea" class="lab-textarea" rows="3" placeholder="Type a sentence, movie review, or tech headline...">The clever students built an amazing NLP game, and it is not slow at all! Neural attention helps models understand context, though models can still hallucinate.</textarea>
+        <div class="lab-controls">
+          <div class="demo-presets">
+            <button class="chip-btn lab-preset" data-text="The quick brown fox jumps over the lazy dog while dreaming of transformers.">Classic</button>
+            <button class="chip-btn lab-preset" data-text="I don't love bugs, and the battery is not great — oh awesome, another crash!">Sarcasm &amp; Negation</button>
+            <button class="chip-btn lab-preset" data-text="Ada Lovelace studied algorithms in London and inspired teams at OpenAI in 2025.">Entities</button>
+            <button class="chip-btn lab-preset" data-text="Running studies show better models learn faster when data quality is higher.">Stem vs Lemma</button>
+          </div>
+          <label class="toggle-inline">
+            <input type="checkbox" id="lab-lowercase" />
+            <span>Lowercase</span>
+          </label>
+          <label class="toggle-inline">
+            <input type="checkbox" id="lab-stopwords" checked />
+            <span>Highlight stopwords</span>
+          </label>
+          <label class="toggle-inline">
+            <input type="checkbox" id="lab-keep-not" checked />
+            <span>Keep negations (<code>not</code>, <code>never</code>)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <article class="lab-card card">
+          <div class="lab-card-head">
+            <h3>1. Tokenizer Compare &amp; Chart</h3>
+            <span class="mini-pill" id="lab-tok-stats">0 tokens</span>
+          </div>
+          <div id="lab-tok-compare" style="margin-bottom: 12px;"></div>
+          <div class="lab-sublabel">Word + Punctuation Tokens</div>
+          <div class="chip-row" id="lab-word-tokens"></div>
+          <div class="lab-sublabel" style="margin-top: 12px;">Subword-style Chunks (BPE intuition)</div>
+          <div class="chip-row" id="lab-subword-tokens"></div>
+          <div class="note-box note-blue compact-note">📝 <strong>Note:</strong> Subword tokenizers split rare words with <code>##</code> markers so models handle typos &amp; slang without exploding vocabulary size.</div>
+        </article>
+
+        <article class="lab-card card">
+          <div class="lab-card-head">
+            <h3>2. Stopword Filter &amp; Stemmer</h3>
+            <span class="mini-pill" id="lab-clean-stats">0 kept</span>
+          </div>
+          <p class="lab-hint">Strikethrough = stopword · Arrow = crude rule-based stem.</p>
+          <div class="chip-row" id="lab-clean-tokens"></div>
+          <div class="lab-sublabel" style="margin-top: 14px;">Token Length Distribution</div>
+          <div id="lab-len-chart"></div>
+          <div class="note-box note-yellow compact-note">⚠️ <strong>Watch out:</strong> Toggle off <em>Keep negations</em> above and watch <code>"not"</code> get crossed out — destroying sentiment!</div>
+        </article>
+
+        <article class="lab-card card">
+          <div class="lab-card-head">
+            <h3>3. Sentiment Waterfall Graph</h3>
+            <span class="mini-pill" id="lab-sent-badge">Neutral</span>
+          </div>
+          <div class="vibe-bar-track lg">
+            <div class="vibe-bar-center"></div>
+            <div class="vibe-bar-fill" id="lab-vibe-fill"></div>
+          </div>
+          <div id="lab-sent-waterfall" style="margin: 10px 0;"></div>
+          <div class="chip-row" id="lab-sent-chips"></div>
+          <p class="lab-hint" id="lab-sent-summary" style="margin-top: 8px;"></p>
+          <div class="note-box note-rose compact-note">🎯 <strong>Pitfall:</strong> Lexicon rules flip nearby negation windows (<code>not bad</code>), yet still struggle with sarcasm — try the <em>Sarcasm &amp; Negation</em> preset!</div>
+        </article>
+
+        <article class="lab-card card">
+          <div class="lab-card-head">
+            <h3>4. Bag of Words &amp; N-grams</h3>
+            <div class="ngram-tabs" role="tablist">
+              <button class="mini-tab active" data-n="1">Unigrams</button>
+              <button class="mini-tab" data-n="2">Bigrams</button>
+              <button class="mini-tab" data-n="3">Trigrams</button>
+            </div>
+          </div>
+          <div id="lab-ngram-bars" class="bar-list"></div>
+          <div class="note-box note-green compact-note">💡 <strong>Why N-grams?</strong> Unigrams treat <code>"not"</code> and <code>"slow"</code> separately. Switch to <strong>Bigrams</strong> to see <code>"not slow"</code> stay linked together!</div>
+        </article>
+      </div>
+
+      <!-- Cosine Similarity Explorer + Angle Gauge SVG -->
+      <article class="lab-card card" style="margin-top: 20px;">
+        <div class="lab-card-head">
+          <div>
+            <h3>5. Word Vector Similarity &amp; Angle Gauge</h3>
+            <p class="lab-hint">Pick an anchor word and click any neighbor card to visualize the geometric angle <code>θ</code> and exact cosine similarity.</p>
+          </div>
+          <select id="lab-sim-select" class="lab-select" aria-label="Choose anchor word"></select>
+        </div>
+        <div class="sim-explorer-layout">
+          <div id="lab-sim-gauge"></div>
+          <div id="lab-sim-results" class="sim-grid"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== VIEW: LEARNING DOCS ==================== -->
+    <section id="view-docs" class="view">
+      <div class="page-header">
+        <div>
+          <span class="mini-label">LEARNING DOCUMENTS · NATURAL LANGUAGE PROCESSING</span>
+          <h1>NLP Study Library &amp; Visual Graphs</h1>
+          <p class="page-sub">Readable offline with embedded SVG charts and study notes — synced with <code>Learning Documents/Natural Language Processing/</code>.</p>
+        </div>
+        <a class="btn btn-secondary" href="Learning%20Documents/Natural%20Language%20Processing/README.md" target="_blank" rel="noopener">Open Raw Folder ↗</a>
+      </div>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar card">
+          <input type="search" id="docs-search" class="docs-search" placeholder="Search concepts, formulas..." aria-label="Search learning documents" />
+          <div id="docs-nav-list" class="docs-nav-list"></div>
+          <div class="note-box note-blue compact-note" style="margin-top: 14px;">
+            📂 <strong>Repo Path:</strong><br/><code>Learning Documents/Natural Language Processing/</code>
+          </div>
+        </aside>
+        <article class="docs-content card" id="docs-article"></article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: BADGES & PROGRESS ==================== -->
+    <section id="view-badges" class="view">
+      <div class="page-header">
+        <div>
+          <span class="mini-label">TROPHY CASE</span>
+          <h1>Badges &amp; Mastery</h1>
+          <p class="page-sub">Explore all 6 worlds and try the NLP Lab to collect every learning milestone badge.</p>
+        </div>
+        <div class="quest-summary-card card">
+          <strong id="badges-count-big">0 / 12</strong>
+          <span>Milestones Unlocked</span>
+        </div>
+      </div>
+
+      <div class="badges-grid" id="badges-grid"></div>
+
+      <article class="card glossary-card">
+        <div class="lab-card-head">
+          <div>
+            <h3>Quick NLP Glossary &amp; Study Notes</h3>
+            <p class="lab-hint">Filter any term during class or revision.</p>
+          </div>
+          <input type="search" id="glossary-search" class="docs-search" style="max-width: 260px;" placeholder="Filter terms..." aria-label="Filter glossary terms" />
+        </div>
+        <div class="glossary-grid" id="glossary-grid"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>LexiQuest — NLP Arcade</strong>
+        <p>Built with pure HTML, CSS &amp; JavaScript for G1 Agentic AI (<code>please-dont-hallucinate</code>). GitHub Pages ready.</p>
+      </div>
+      <div class="footer-links">
+        <button class="footer-link" data-view="quests">Quest Map</button>
+        <button class="footer-link" data-view="lab">NLP Lab</button>
+        <button class="footer-link" data-view="docs">Docs &amp; Graphs</button>
+        <a class="footer-link" href="Learning%20Documents/Natural%20Language%20Processing/07-nlp-teacher-guide.md" target="_blank" rel="noopener">Teacher Guide ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts (ordered, zero dependencies) -->
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/lab.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
